@@ -103,14 +103,47 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
 .dash-label{font-size:10px;color:var(--text3);font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
 .dash-val{font-size:21px;font-family:var(--mono);font-weight:500;color:var(--text)}
 .dash-val .u{font-size:11px;color:var(--text3);font-weight:400}
-.today-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
-.today-item:last-child{border-bottom:none}
-.today-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.today-label{font-size:13px;font-weight:500;color:var(--text)}
-.today-hint{font-size:11px;color:var(--text3);margin-top:1px}
-.today-cta{font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent2);border:none;padding:5px 12px;border-radius:20px;cursor:pointer;flex-shrink:0}
 .progress-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:6px}
 .progress-fill{height:100%;border-radius:2px;transition:width .5s ease}
+
+/* Checklist */
+.cl-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.cl-item:last-child{border-bottom:none}
+.cl-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;transition:all .15s;flex-shrink:0;margin-top:1px}
+.cl-check.done{background:var(--green);border-color:var(--green);color:#fff}
+.cl-check.auto{border-style:dashed;border-color:var(--green);color:var(--green);cursor:default}
+.cl-check.auto.done{border-style:solid;background:var(--green);color:#fff}
+.cl-body{flex:1;min-width:0}
+.cl-label{font-size:13px;font-weight:500;color:var(--text);line-height:1.4}
+.cl-label.done{text-decoration:line-through;color:var(--text3)}
+.cl-hint{font-size:11px;color:var(--text3);margin-top:2px;line-height:1.4}
+.cl-tag{display:inline-block;font-size:9px;font-family:var(--mono);padding:1px 6px;border-radius:3px;margin-right:4px;text-transform:uppercase;letter-spacing:.03em}
+.cl-tag-tool{background:var(--accent2);color:var(--accent)}
+.cl-tag-ext{background:var(--purple2);color:var(--purple)}
+.cl-tag-listen{background:var(--blue2);color:var(--blue)}
+.cl-tag-speak{background:var(--green2);color:var(--green)}
+.cl-time{font-size:10px;font-family:var(--mono);color:var(--text3);margin-top:2px}
+.cl-summary{display:flex;align-items:center;gap:10px;padding:10px 0;margin-bottom:4px}
+.cl-pct{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--accent)}
+
+/* ── Progress ── */
+.prog-phase{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.prog-phase-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.prog-phase-desc{font-size:11px;color:var(--text3);margin-bottom:8px}
+.prog-phase-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-phase-fill{height:100%;border-radius:3px;transition:width .5s ease}
+.prog-phase-label{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:4px;text-align:right}
+.prog-heatmap{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-bottom:14px}
+.prog-day{width:100%;aspect-ratio:1;border-radius:4px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--text3);position:relative}
+.prog-day.active{background:var(--accent2);border-color:var(--accent);color:var(--accent)}
+.prog-day.today{border-color:var(--accent);border-width:2px}
+.prog-day.full{background:var(--green);border-color:var(--green);color:#fff}
+.prog-day.partial{background:var(--amber2);border-color:var(--amber);color:var(--amber)}
+.prog-day.future{opacity:.4}
+.prog-stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.prog-stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center;box-shadow:var(--shadow)}
+.prog-stat-val{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--text)}
+.prog-stat-label{font-size:10px;color:var(--text3);font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
 
 /* ── Vocab ── */
 .vcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;overflow:hidden;box-shadow:var(--shadow)}
@@ -171,7 +204,6 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
 .art-meta{display:flex;gap:10px;margin-top:8px}
 .art-meta span{font-family:var(--mono);font-size:10px;color:var(--text3)}
 .art-generating{text-align:center;padding:40px 20px;color:var(--text3);font-size:13px}
-
 .reader-back{font-size:12px;color:var(--accent);background:none;border:none;cursor:pointer;font-family:var(--sans);padding:4px 0;margin-bottom:14px;display:inline-flex;align-items:center;gap:4px}
 .reader-title{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:14px}
 .reader-meta{display:flex;gap:10px;margin-bottom:16px}
@@ -221,12 +253,6 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
 .popup-ph{font-family:var(--mono);font-size:12px;color:var(--text3);margin-top:3px}
 .popup-def{font-size:14px;color:var(--text2);margin-top:10px;line-height:1.6}
 
-/* ── Log ── */
-.log-entry{padding:10px 0;border-bottom:1px solid var(--border)}
-.log-entry:last-child{border-bottom:none}
-.log-meta{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:3px;display:flex;gap:8px;flex-wrap:wrap}
-.log-body{font-size:13px;color:var(--text2);line-height:1.5}
-
 /* ── Test ── */
 .test-q{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;box-shadow:var(--shadow)}
 .test-qnum{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
@@ -259,7 +285,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
     </div>
     <div class="hdr-stats">
       <div class="hdr-stat">词汇 <b id="hVocab">0</b></div>
-      <div class="hdr-stat">学习 <b id="hMins">0</b>min</div>
+      <div class="hdr-stat">Day <b id="hDay">0</b>/50</div>
       <div class="hdr-stat">对话 <b id="hDialogue">0</b>篇</div>
       <div class="token-badge"><span class="token-dot"></span><span id="tokenCount">0</span>k tokens</div>
     </div>
@@ -270,7 +296,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
     <button class="nav-btn" onclick="gotoTab('vocab')">词汇</button>
     <button class="nav-btn" onclick="gotoTab('dialogue')">情景</button>
     <button class="nav-btn" onclick="gotoTab('read')">阅读</button>
-    <button class="nav-btn" onclick="gotoTab('log')">日志</button>
+    <button class="nav-btn" onclick="gotoTab('progress')">进度</button>
   </div>
 
   <div class="main">
@@ -293,25 +319,13 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
     <div id="view-dash" class="view">
       <div id="countdownBar"></div>
       <div class="dash-grid">
-        <div class="dash-card">
-          <div class="dash-label">总词汇量</div>
-          <div class="dash-val" id="dVocab">0 <span class="u">词</span></div>
-        </div>
-        <div class="dash-card">
-          <div class="dash-label">待复习</div>
-          <div class="dash-val" id="dReview">0 <span class="u">词</span></div>
-        </div>
-        <div class="dash-card">
-          <div class="dash-label">累计时间</div>
-          <div class="dash-val" id="dMins">0 <span class="u">min</span></div>
-        </div>
-        <div class="dash-card">
-          <div class="dash-label">下次测验</div>
-          <div class="dash-val" id="dNextTest" style="font-size:14px">—</div>
-        </div>
+        <div class="dash-card"><div class="dash-label">总词汇量</div><div class="dash-val" id="dVocab">0 <span class="u">词</span></div></div>
+        <div class="dash-card"><div class="dash-label">待复习</div><div class="dash-val" id="dReview">0 <span class="u">词</span></div></div>
+        <div class="dash-card"><div class="dash-label">学习时间</div><div class="dash-val" id="dMins">0 <span class="u">min</span></div></div>
+        <div class="dash-card"><div class="dash-label">当前阶段</div><div class="dash-val" id="dPhase" style="font-size:14px">—</div></div>
       </div>
-      <div class="sec-title">今日任务</div>
-      <div id="todayList"></div>
+      <div class="sec-title">今日任务清单</div>
+      <div id="todayChecklist"></div>
     </div>
 
     <!-- ════ VOCAB ════ -->
@@ -349,20 +363,9 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
       <div id="readArticle" style="display:none"></div>
     </div>
 
-    <!-- ════ LOG ════ -->
-    <div id="view-log" class="view">
-      <div class="card" style="margin-bottom:16px">
-        <textarea class="input" id="logText" placeholder="今天学了什么英语？" style="min-height:80px;resize:none"></textarea>
-        <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
-          <select class="input" id="logType" style="flex:1;-webkit-appearance:none">
-            <option value="">类型...</option>
-            <option>词汇</option><option>对话</option><option>阅读</option><option>口语</option><option>外贸</option><option>其他</option>
-          </select>
-          <input class="input" id="logMins" type="number" placeholder="分钟" style="width:72px"/>
-          <button class="btn" onclick="addLog()">记录</button>
-        </div>
-      </div>
-      <div id="logList"></div>
+    <!-- ════ PROGRESS ════ -->
+    <div id="view-progress" class="view">
+      <div id="progressContent"></div>
     </div>
 
     <!-- ════ TEST ════ -->
@@ -385,13 +388,13 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
 
 <script>
 // ══════════════════════════════════════════
-// CONFIG — Kailion Special Vehicle Edition
+// CONFIG
 // ══════════════════════════════════════════
-const DS_BASE = 'https://api.deepseek.com/v1/chat/completions';
-const TRIP_DATE = new Date('2026-06-30'); // 出差非洲日期
+const DS_BASE='https://api.deepseek.com/v1/chat/completions';
+const TRIP_DATE=new Date('2026-06-30');
+const TOTAL_DAYS=50;
 
-// 凯力产品分类 — 用于AI生成词汇时的行业上下文
-const KAILION_CONTEXT = `You are helping an employee of Kailion Automobile Group (凯力汽车集团), a Chinese special-purpose vehicle manufacturer headquartered in Suizhou, Hubei. The company produces:
+const KAILION_CONTEXT=`You are helping an employee of Kailion Automobile Group (凯力汽车集团), a Chinese special-purpose vehicle manufacturer headquartered in Suizhou, Hubei. The company produces:
 - Sanitation vehicles: Green Spraying Trucks, Compactor Garbage Trucks, Dump Garbage Trucks, Self-loading Garbage Trucks, Kitchen Garbage Trucks, Dust Suppression Trucks, Removable Compartment Garbage Trucks
 - Road cleaning: Vacuum Cleaner Trucks, Road Sweeper Trucks, Sweeper Trucks, Guardrail Cleaning Trucks
 - Road maintenance: Anti-collision Buffer Trucks, Asphalt Spreading Trucks, Cement Slurry Spreading Trucks
@@ -402,40 +405,107 @@ const KAILION_CONTEXT = `You are helping an employee of Kailion Automobile Group
 - RVs: A/B/C-type Recreational Vehicles
 - New Energy versions of core models
 - Passenger Vehicle Modification: tool cars, patrol vehicles
-
 The company exports to 60+ countries using models: direct export, SKD/KD assembly (factories in Kenya, Tanzania, Uganda, Pakistan), dealer networks. Key trade terms: FOB, L/C, T/T, Bill of Lading, MOQ, chassis, superstructure.
 The user's role is overseas market support — they need English for client meetings, factory tours, negotiations, contracts, trade documents, and business trips to Africa.`;
 
-const VOCAB_CATS = {
-  vehicle: {label:'车辆技术', chip:'chip-acc', color:'var(--accent)'},
-  trade:   {label:'外贸物流', chip:'chip-grn', color:'var(--green)'},
-  biz:     {label:'商务洽谈', chip:'chip-blu', color:'var(--blue)'},
-  contract:{label:'合同文档', chip:'chip-amb', color:'var(--amber)'},
-  travel:  {label:'日常出差', chip:'chip-pur', color:'var(--purple)'}
+const VOCAB_CATS={
+  vehicle:{label:'车辆技术',chip:'chip-acc',color:'var(--accent)'},
+  trade:{label:'外贸物流',chip:'chip-grn',color:'var(--green)'},
+  biz:{label:'商务洽谈',chip:'chip-blu',color:'var(--blue)'},
+  contract:{label:'合同文档',chip:'chip-amb',color:'var(--amber)'},
+  travel:{label:'日常出差',chip:'chip-pur',color:'var(--purple)'}
 };
+
+// ══════════════════════════════════════════
+// 50-DAY PLAN DATA
+// ══════════════════════════════════════════
+const PHASES=[
+  {name:'第一阶段',title:'听力启动 + 基础商务词汇',days:[1,10],color:'var(--blue)'},
+  {name:'第二阶段',title:'场景听力 + 商务口语框架',days:[11,20],color:'var(--green)'},
+  {name:'第三阶段',title:'谈判英语 + 非洲文化准备',days:[21,30],color:'var(--amber)'},
+  {name:'第四阶段',title:'综合实战 + 技术讲解能力',days:[31,40],color:'var(--purple)'},
+  {name:'第五阶段',title:'高强度模拟 + 查漏补缺',days:[41,50],color:'var(--accent)'},
+];
+
+function getPhase(dayNum){return PHASES.find(p=>dayNum>=p.days[0]&&dayNum<=p.days[1])||PHASES[0];}
+
+// Generate daily tasks for each day
+function getDayPlan(dayNum){
+  const tasks=[];
+  // Auto tasks (completed by using tool features)
+  tasks.push({id:'daily_vocab',label:'今日新词 (20词)',hint:'在词汇模块完成',tag:'tool',auto:true,mins:10});
+  tasks.push({id:'flashcard',label:'闪卡复习',hint:'在词汇模块完成',tag:'tool',auto:true,mins:10});
+  tasks.push({id:'dialogue',label:'情景对话练习',hint:'在情景模块完成',tag:'tool',auto:true,mins:10});
+  tasks.push({id:'reading',label:'商务阅读 + 答题',hint:'在阅读模块完成',tag:'tool',auto:true,mins:10});
+
+  // Phase-specific external tasks
+  if(dayNum<=10){
+    tasks.push({id:'listen1',label:'BBC 6 Minute English × 1集',hint:'播客App搜索 "6 Minute English"，听business/technology话题',tag:'listen',auto:false,mins:10});
+    tasks.push({id:'listen2',label:'VOA Learning English × 1篇',hint:'播客App搜索 "VOA Learning English"，听Economics/Technology Report',tag:'listen',auto:false,mins:10});
+    tasks.push({id:'speak1',label:'自我介绍练习',hint:dayNum<=3?'练30秒版: "I\'m from Kailion Automobile Group..."':(dayNum<=6?'练1分钟版: 加入公司规模和产品线':'练2分钟版: 加入合作模式和个人角色'),tag:'speak',auto:false,mins:10});
+    if(dayNum===5||dayNum===10) tasks.push({id:'ext_quiz',label:'Quizlet 商务词组复习',hint:'quizlet.com 搜索 "Business English B2"，选一组30词过一遍',tag:'ext',auto:false,mins:10});
+  }else if(dayNum<=20){
+    tasks.push({id:'listen1',label:'Business English Pod × 1集',hint:'播客App搜索 "Business English Pod"，听 Negotiation/Meetings/Travel 系列',tag:'listen',auto:false,mins:15});
+    tasks.push({id:'speak1',label:'英语趣配音 × 1个片段',hint:'App搜索 "business" "meeting"，挑1分钟以内片段配音',tag:'speak',auto:false,mins:10});
+    const frameworks=['开场破冰','产品推荐','报价引导','商量余地','确认细节','处理异议','推进决策','跟进收尾'];
+    const fwSentences=[
+      '"It\'s a pleasure to meet you. I\'ve been looking forward to this visit."',
+      '"Based on your requirements, I\'d recommend our [型号]. It features..."',
+      '"For this model, the FOB price is... This includes..."',
+      '"I understand your concern. Let me see what we can do."',
+      '"Just to confirm — you need [数量] units, delivered by [日期], correct?"',
+      '"That\'s a fair point. Let me explain how we address that..."',
+      '"Shall we move forward with this configuration?"',
+      '"Thank you for your time today. I\'ll send you a summary by email."',
+    ];
+    const fi=(dayNum-11)%8;
+    tasks.push({id:'framework',label:`口语框架: ${frameworks[fi]}`,hint:`练习: ${fwSentences[fi]}`,tag:'speak',auto:false,mins:10});
+    if(dayNum===15||dayNum===20) tasks.push({id:'ext_video',label:'商务邮件写作视频',hint:'YouTube搜索 "English with Lucy business email" 或 "Speak Confident English professional email"',tag:'ext',auto:false,mins:10});
+  }else if(dayNum<=30){
+    tasks.push({id:'listen1',label:'Business English Pod · 谈判系列',hint:'集中听 Negotiation 标签: price negotiation, making offers, counter-offers',tag:'listen',auto:false,mins:15});
+    if(dayNum%3===0) tasks.push({id:'listen2',label:'TED Talk 观看',hint:'ted.com 搜索 "Africa business" 或 "negotiation" 或 "supply chain"，中英双语字幕',tag:'listen',auto:false,mins:15});
+    const negoTopics=['价格谈判表达','交期讨论表达','付款方式表达','SKD方案表达','售后保障表达','品质承诺表达'];
+    const ni=(dayNum-21)%6;
+    tasks.push({id:'nego',label:`谈判专项: ${negoTopics[ni]}`,hint:'准备3-5句关键英文表达，录音练习',tag:'speak',auto:false,mins:10});
+    if(dayNum>=25&&dayNum<=28) tasks.push({id:'culture',label:'非洲商务文化学习',hint:'B站搜索「非洲商务文化」「非洲做生意」，或YouTube搜索 "doing business in Africa"',tag:'ext',auto:false,mins:10});
+  }else if(dayNum<=40){
+    tasks.push({id:'listen1',label:'口音适应训练',hint:['YouTube搜索 "Kenyan English"','YouTube搜索 "Nigerian English"','YouTube搜索 "South African English"','YouTube搜索 "Indian English accent"','YouTube搜索 "French accent English"'][((dayNum-31)%5)]+' 听10分钟',tag:'listen',auto:false,mins:10});
+    const vehicles=['压缩式垃圾车 Compactor Garbage Truck','绿化喷洒车 Green Spraying Truck','吸尘车 Vacuum Cleaner Truck','高空作业车 Aerial Work Platform','随车吊 Crane Truck','运油车 Fuel Tanker','主战消防车 Fire Truck','冷藏车 Refrigerated Truck','洗扫车 Sweeper Truck','SKD 组装方案（综合介绍）'];
+    tasks.push({id:'vehicle',label:`产品讲解: ${vehicles[dayNum-31]}`,hint:'录1-2分钟英文介绍: What it is → What it does → Key features → Why it\'s good',tag:'speak',auto:false,mins:15});
+    if(dayNum===35||dayNum===40) tasks.push({id:'simulate',label:'完整客户接待流程模拟',hint:'接机→公司介绍→工厂参观→产品展示→商务洽谈→跟进收尾，完整走一遍',tag:'ext',auto:false,mins:30});
+  }else{
+    tasks.push({id:'listen1',label:'听力晨练',hint:'Business English Pod 或 BBC 6 Minute English × 1集',tag:'listen',auto:false,mins:15});
+    tasks.push({id:'speak1',label:'英语趣配音 × 1-2片段',hint:'App搜索商务类片段配音',tag:'speak',auto:false,mins:10});
+    const simScenes=['机场接客户 + 路上寒暄','公司PPT介绍完整演练','工厂参观讲解','产品推荐 + 选型讨论','价格谈判模拟','SKD方案讲解','售后服务沟通模拟','合同条款讨论','全流程串联演练','最终测验 + 复盘总结'];
+    tasks.push({id:'simulate',label:`模拟: ${simScenes[dayNum-41]}`,hint:'对着镜子或找同事练习，全英文完成',tag:'speak',auto:false,mins:20});
+  }
+  return tasks;
+}
 
 // ══════════════════════════════════════════
 // STATE
 // ══════════════════════════════════════════
-let S = {
-  key:'', level:'B1-B2', streak:0, lastActive:null, totalTokens:0,
-  vocab:[],       // {word,phonetic,def,defs,cat,example,exZh,starred,added,reviewCount,lastReview,lastRating,mastered}
-  logs:[],        // {date,type,mins,text,ts}
-  dialogueCount:0,
-  dailyVocab:null,     // {date, words:[]}
-  dailyDialogue:null,  // {date, dialogues:[]}
-  dailyReading:null,   // {date, article:{}}
+let S={
+  key:'',level:'B1-B2',streak:0,lastActive:null,totalTokens:0,
+  vocab:[],dialogueCount:0,readingCount:0,
+  dailyVocab:null,dailyReading:null,
   testHistory:[],
-  dayCount:0, startDate:null
+  startDate:null,
+  // Checklist: { "2026-05-14": { daily_vocab:true, listen1:false, ... } }
+  checklist:{},
+  // Daily completion history: { "2026-05-14": { completed:5, total:8, mins:65 } }
+  dayHistory:{},
+  // Time tracking
+  sessionStart:null,todayMins:0,lastTimeUpdate:null,
 };
 
-function load(){try{const d=localStorage.getItem('kailion_eng_v1');if(d)Object.assign(S,JSON.parse(d));}catch(e){}}
-function save(){try{localStorage.setItem('kailion_eng_v1',JSON.stringify(S));}catch(e){}}
+function load(){try{const d=localStorage.getItem('kailion_eng_v2');if(d)Object.assign(S,JSON.parse(d));}catch(e){}}
+function save(){try{localStorage.setItem('kailion_eng_v2',JSON.stringify(S));}catch(e){}}
 
 // ══════════════════════════════════════════
 // API
 // ══════════════════════════════════════════
-async function ds(systemPrompt, userPrompt, maxTokens=800){
+async function ds(systemPrompt,userPrompt,maxTokens=800){
   const resp=await fetch(DS_BASE,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${S.key}`},
     body:JSON.stringify({model:'deepseek-chat',max_tokens:maxTokens,temperature:0.3,messages:[{role:'system',content:systemPrompt},{role:'user',content:userPrompt}]})});
   if(!resp.ok){const err=await resp.json().catch(()=>({}));throw new Error(err.error?.message||`HTTP ${resp.status}`);}
@@ -451,38 +521,135 @@ async function dsJSON(system,user,maxTokens=800){const raw=await ds(system,user,
 function saveKey(){
   const k=document.getElementById('keyInput').value.trim();
   if(!k.startsWith('sk-')){alert('请输入有效的 DeepSeek API Key');return;}
-  S.key=k;if(!S.startDate){S.startDate=new Date().toDateString();S.dayCount=1;}
+  S.key=k;if(!S.startDate)S.startDate=todayStr();
   save();showMainApp();
 }
 function showMainApp(){document.getElementById('view-setup').classList.remove('on');updateStreak();renderAll();gotoTab('dash');}
 
 // ══════════════════════════════════════════
+// TIME TRACKING — auto
+// ══════════════════════════════════════════
+let _timeInterval=null;
+function startTimeTracking(){
+  if(_timeInterval)return;
+  S.sessionStart=Date.now();
+  _timeInterval=setInterval(()=>{
+    if(document.hidden)return;
+    const now=Date.now();const td=todayStr();
+    if(!S.lastTimeUpdate||S.lastTimeUpdate!==td){S.todayMins=0;S.lastTimeUpdate=td;}
+    S.todayMins=Math.round((now-S.sessionStart)/60000);
+    // Don't save every tick, just update display
+  },30000); // every 30s
+}
+function getTodayMins(){
+  if(!S.sessionStart)return S.todayMins||0;
+  const elapsed=Math.round((Date.now()-S.sessionStart)/60000);
+  return Math.max(S.todayMins||0,elapsed);
+}
+function getTotalMins(){
+  let total=0;
+  Object.values(S.dayHistory).forEach(d=>{total+=(d.mins||0);});
+  total+=getTodayMins();
+  return total;
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    // Save time when page hidden
+    const td=todayStr();
+    if(!S.dayHistory[td])S.dayHistory[td]={completed:0,total:0,mins:0};
+    S.dayHistory[td].mins=getTodayMins();
+    save();
+  }
+});
+window.addEventListener('beforeunload',()=>{
+  const td=todayStr();
+  if(!S.dayHistory[td])S.dayHistory[td]={completed:0,total:0,mins:0};
+  S.dayHistory[td].mins=getTodayMins();
+  save();
+});
+
+// ══════════════════════════════════════════
 // STREAK & UTILS
 // ══════════════════════════════════════════
 function updateStreak(){
-  const t=new Date().toDateString();
+  const t=todayStr();
   if(S.lastActive===t)return;
-  const y=new Date(Date.now()-86400000).toDateString();
-  if(S.lastActive===y)S.streak++;else if(S.lastActive!==t)S.streak=S.logs.length>0?Math.max(S.streak,1):1;
+  const y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  if(S.lastActive===y)S.streak++;else if(S.lastActive!==t)S.streak=1;
   S.lastActive=t;save();
 }
-function markActive(){const t=new Date().toDateString();if(S.lastActive!==t){S.lastActive=t;S.streak=Math.max(S.streak,1);save();}}
-const today=()=>new Date().toDateString();
-const isTodayData=(d)=>d&&d.date===today();
+function markActive(){const t=todayStr();if(S.lastActive!==t){S.lastActive=t;S.streak=Math.max(S.streak,1);save();}}
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const todayDate=()=>new Date().toDateString();
+const isTodayData=(d)=>d&&d.date===todayDate();
+
+function getDayNum(){
+  if(!S.startDate)return 1;
+  const start=new Date(S.startDate);const now=new Date(todayStr());
+  const diff=Math.floor((now-start)/(1000*60*60*24))+1;
+  return Math.min(Math.max(diff,1),TOTAL_DAYS);
+}
 
 function speak(word){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=0.85;window.speechSynthesis.speak(u);}
-
 function getDaysUntilTrip(){const now=new Date();const diff=TRIP_DATE-now;return Math.max(0,Math.ceil(diff/(1000*60*60*24)));}
+
+// ══════════════════════════════════════════
+// CHECKLIST
+// ══════════════════════════════════════════
+function getTodayChecklist(){
+  const td=todayStr();
+  if(!S.checklist[td])S.checklist[td]={};
+  return S.checklist[td];
+}
+
+function isAutoTaskDone(taskId){
+  const td=todayDate();
+  if(taskId==='daily_vocab')return isTodayData(S.dailyVocab);
+  if(taskId==='flashcard'){const k=`kailion_fc_${td}`;try{const d=localStorage.getItem(k);return d&&Object.keys(JSON.parse(d)).length>0;}catch(e){return false;}}
+  if(taskId==='dialogue'){const cl=getTodayChecklist();return !!cl['dialogue'];}
+  if(taskId==='reading')return isTodayData(S.dailyReading)&&hasAnsweredReadingToday();
+  return false;
+}
+
+function hasAnsweredReadingToday(){
+  try{const saved=localStorage.getItem('kailion_qanswers');const parsed=saved?JSON.parse(saved):{};return parsed.date===todayDate()&&parsed.submitted;}catch(e){return false;}}
+
+function toggleChecklistItem(taskId){
+  const cl=getTodayChecklist();
+  cl[taskId]=!cl[taskId];
+  save();updateDayHistory();renderDash();
+}
+
+function updateDayHistory(){
+  const td=todayStr();const dayNum=getDayNum();const tasks=getDayPlan(dayNum);const cl=getTodayChecklist();
+  let completed=0;
+  tasks.forEach(t=>{
+    if(t.auto){if(isAutoTaskDone(t.id))completed++;}
+    else{if(cl[t.id])completed++;}
+  });
+  if(!S.dayHistory[td])S.dayHistory[td]={completed:0,total:0,mins:0};
+  S.dayHistory[td].completed=completed;
+  S.dayHistory[td].total=tasks.length;
+  S.dayHistory[td].mins=getTodayMins();
+  save();
+}
+
+// Mark dialogue as done when user generates one
+function markDialogueDone(){
+  const cl=getTodayChecklist();cl['dialogue']=true;
+  S.dialogueCount=(S.dialogueCount||0)+1;
+  markActive();save();updateDayHistory();
+}
 
 // ══════════════════════════════════════════
 // RENDER ALL
 // ══════════════════════════════════════════
-function renderAll(){renderHeader();renderDash();renderVocab();renderLogList();}
+function renderAll(){renderHeader();renderDash();renderVocab();}
 
 function renderHeader(){
   document.getElementById('hdrStreak').textContent=S.streak;
   document.getElementById('hVocab').textContent=S.vocab.length;
-  document.getElementById('hMins').textContent=S.logs.reduce((a,l)=>a+(parseInt(l.mins)||0),0);
+  document.getElementById('hDay').textContent=getDayNum();
   document.getElementById('hDialogue').textContent=S.dialogueCount;
   document.getElementById('tokenCount').textContent=Math.round(S.totalTokens/1000);
 }
@@ -491,42 +658,62 @@ function renderHeader(){
 // DASH
 // ══════════════════════════════════════════
 function renderDash(){
+  const dayNum=getDayNum();const phase=getPhase(dayNum);
   const due=S.vocab.filter(v=>!v.lastReview||Date.now()-v.lastReview>86400000).length;
   document.getElementById('dVocab').innerHTML=`${S.vocab.length} <span class="u">词</span>`;
   document.getElementById('dReview').innerHTML=`${due} <span class="u">词</span>`;
-  document.getElementById('dMins').innerHTML=`${S.logs.reduce((a,l)=>a+(parseInt(l.mins)||0),0)} <span class="u">min</span>`;
-  const daysIn=S.dayCount||1;const nextTest=14-((daysIn-1)%14);
-  document.getElementById('dNextTest').textContent=nextTest===14?'今天!':`${nextTest}天后`;
+  document.getElementById('dMins').innerHTML=`${getTodayMins()} <span class="u">min</span>`;
+  document.getElementById('dPhase').textContent=phase.name;
 
-  // Countdown to Africa trip
+  // Countdown
   const daysLeft=getDaysUntilTrip();
   document.getElementById('countdownBar').innerHTML=daysLeft>0?`
     <div class="countdown-bar fade-up">
       <div class="countdown-icon">✈️</div>
-      <div class="countdown-text">距离非洲出差还有<br><span style="font-size:11px;color:var(--text3)">抓紧时间，每天进步一点点</span></div>
+      <div class="countdown-text">距离非洲出差还有<br><span style="font-size:11px;color:var(--text3)">Day ${dayNum}/${TOTAL_DAYS} · ${phase.title}</span></div>
       <div class="countdown-days">${daysLeft}<span style="font-size:11px;font-weight:400"> 天</span></div>
-    </div>
-  `:'';
+    </div>`:'';
 
-  const tasks=[
-    {ico:'📝',bg:'var(--accent2)',label:`今日新词 (${isTodayData(S.dailyVocab)?S.dailyVocab.words.length:20}词)`,hint:'专用车行业 + 商务外贸词汇 · AI定制',tab:'vocab',mode:'daily'},
-    {ico:'🗣️',bg:'var(--purple2)',label:'情景对话',hint:'模拟客户洽谈 · 工厂参观 · 商务谈判',tab:'dialogue'},
-    {ico:'📖',bg:'var(--blue2)',label:'商务阅读',hint:'合同条款 · 产品说明 · 客户邮件',tab:'read'},
-    {ico:'📝',bg:'var(--amber2)',label:'闪卡复习',hint:`${due}个待复习 · 百词斩式刷卡`,tab:'vocab',mode:'flash'},
-  ];
-  document.getElementById('todayList').innerHTML=tasks.map((t,i)=>`
-    <div class="today-item fade-up" style="animation-delay:${i*.05}s">
-      <div class="today-ico" style="background:${t.bg}">${t.ico}</div>
-      <div style="flex:1"><div class="today-label">${t.label}</div><div class="today-hint">${t.hint}</div></div>
-      <button class="today-cta" onclick="gotoTabWithMode('${t.tab}','${t.mode||''}')">GO →</button>
+  // Checklist
+  const tasks=getDayPlan(dayNum);const cl=getTodayChecklist();
+  let doneCount=0;
+  const tagMap={tool:'cl-tag-tool',listen:'cl-tag-listen',speak:'cl-tag-speak',ext:'cl-tag-ext'};
+  const tagLabel={tool:'工具',listen:'听力',speak:'口语',ext:'拓展'};
+
+  const html=tasks.map((t,i)=>{
+    const isDone=t.auto?isAutoTaskDone(t.id):!!cl[t.id];
+    if(isDone)doneCount++;
+    const checkClass=t.auto?(isDone?'cl-check auto done':'cl-check auto'):(isDone?'cl-check done':'cl-check');
+    const onclick=t.auto?(t.id==='daily_vocab'?`gotoTabWithMode('vocab','daily')`:(t.id==='flashcard'?`gotoTabWithMode('vocab','flash')`:(t.id==='dialogue'?`gotoTab('dialogue')`:`gotoTab('read')`))):
+      `toggleChecklistItem('${t.id}')`;
+    return `
+      <div class="cl-item fade-up" style="animation-delay:${i*.03}s">
+        <button class="${checkClass}" onclick="${onclick}">${isDone?'✓':''}</button>
+        <div class="cl-body" ${t.auto?`onclick="${onclick}" style="cursor:pointer"`:''}>
+          <div class="cl-label ${isDone?'done':''}">${t.label}</div>
+          <div class="cl-hint"><span class="cl-tag ${tagMap[t.tag]||'cl-tag-ext'}">${tagLabel[t.tag]||'拓展'}</span> ${t.hint}</div>
+          <div class="cl-time">⏱ 约${t.mins}分钟</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const pct=Math.round(doneCount/tasks.length*100);
+  document.getElementById('todayChecklist').innerHTML=`
+    <div class="cl-summary">
+      <div class="cl-pct">${pct}%</div>
+      <div style="flex:1">
+        <div style="font-size:12px;color:var(--text2)">今日完成 ${doneCount}/${tasks.length} 项</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${pct===100?'var(--green)':'var(--accent)'}"></div></div>
+      </div>
+      ${pct===100?'<span style="font-size:18px">🎉</span>':''}
     </div>
-  `).join('');
+    ${html}`;
 }
 
 function gotoTabWithMode(tab,mode){gotoTab(tab);if(tab==='vocab'&&mode){setTimeout(()=>setVmode(mode),50);}}
 
 // ══════════════════════════════════════════
-// VOCAB
+// VOCAB (same as before, unchanged logic)
 // ══════════════════════════════════════════
 let vmode='list';let flashIdx=0,flashRevealed=false,flashQueue=[];
 
@@ -571,7 +758,6 @@ function toggleVcard(i){document.getElementById('vb'+i)?.classList.toggle('on');
 function toggleStar(i){S.vocab[i].starred=!S.vocab[i].starred;save();renderVocab();}
 function removeWord(i){S.vocab.splice(i,1);save();renderAll();}
 
-// Daily vocab — AI generated with Kailion context
 async function renderDailyVocab(){
   const el=document.getElementById('vdaily');
   if(isTodayData(S.dailyVocab)){el.innerHTML=renderDailyVocabHTML(S.dailyVocab.words);return;}
@@ -580,45 +766,34 @@ async function renderDailyVocab(){
     const existing=S.vocab.slice(0,40).map(v=>v.word).join(', ');
     const words=await dsJSON(
       KAILION_CONTEXT+`\nYou are a vocabulary teacher. Generate vocabulary relevant to special-purpose vehicle manufacturing, international trade, and business travel.`,
-      `Generate exactly 20 English vocabulary words for today's lesson. Level: B1-B2. 
+      `Generate exactly 20 English vocabulary words for today's lesson. Level: B1-B2.
 Mix these categories evenly (4 words each):
-1. "vehicle" — special vehicle technical terms (chassis, superstructure, hydraulic, PTO, axle, compactor, sweeper, tanker, boom, lifting capacity, payload, GVW, wheelbase, etc.)
-2. "trade" — international trade & logistics (FOB, CIF, L/C, customs clearance, tariff, Bill of Lading, shipping, freight, port, container, warehouse, SKD, CKD, etc.)
-3. "biz" — business negotiation & meetings (proposal, partnership, margin, exclusive, territory, commission, after-sales, warranty, quotation, tender, bid, etc.)
-4. "contract" — contract & legal terms (clause, liability, force majeure, arbitration, penalty, compliance, intellectual property, amendment, termination, etc.)
-5. "travel" — daily business trip vocabulary (itinerary, accommodation, visa, customs, currency exchange, check-in, shuttle, conference room, etc.)
+1. "vehicle" — special vehicle technical terms
+2. "trade" — international trade & logistics
+3. "biz" — business negotiation & meetings
+4. "contract" — contract & legal terms
+5. "travel" — daily business trip vocabulary
 ${existing?`Avoid these already-known words: ${existing}`:''}
 Return ONLY a JSON array of 20 objects:
-[{"word":"...","phonetic":"/…/","defs":[{"pos":"n.","def":"中文释义"},{"pos":"v.","def":"中文释义（如有）"}],"def":"最主要释义","cat":"vehicle|trade|biz|contract|travel","example":"One example sentence in Kailion's business context.","exZh":"例句中文翻译"}]
-Make example sentences specifically about special-purpose vehicles, sanitation equipment export, or African market business.`,
-      2500
-    );
-    S.dailyVocab={date:today(),words};save();
+[{"word":"...","phonetic":"/…/","defs":[{"pos":"n.","def":"中文释义"}],"def":"最主要释义","cat":"vehicle|trade|biz|contract|travel","example":"Example sentence in Kailion context.","exZh":"例句中文翻译"}]`,2500);
+    S.dailyVocab={date:todayDate(),words};markActive();save();updateDayHistory();renderDash();
     el.innerHTML=renderDailyVocabHTML(words);
   }catch(e){el.innerHTML=`<div class="empty">生成失败: ${e.message}<br><button class="btn btn-sm" style="margin-top:10px" onclick="renderDailyVocab()">重试</button></div>`;}
 }
 
 function renderDailyVocabHTML(words){
-  return `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <div style="font-size:12px;color:var(--text3)">今日 ${words.length} 个新词</div>
-      <button class="btn btn-sm" onclick="addAllDailyWords()">全部加入词汇本</button>
-    </div>
-    ${words.map((w,i)=>`
-      <div class="vcard">
-        <div class="vcard-row" onclick="toggleDailyCard(${i})">
-          <div class="vcard-word">${w.word}</div>
-          <span class="chip ${VOCAB_CATS[w.cat]?.chip||'chip-acc'}">${VOCAB_CATS[w.cat]?.label||w.cat}</span>
-          <div class="vcard-star" onclick="event.stopPropagation();addOneDailyWord(${i})" title="加入词汇本">+</div>
-        </div>
-        <div class="vcard-body" id="dvc${i}">
-          <div class="vcard-ph">${w.phonetic||''} <button onclick="speak('${w.word}')" style="font-size:11px;background:none;border:1px solid var(--border);border-radius:10px;padding:1px 8px;cursor:pointer;color:var(--text2);margin-left:6px">🔊</button></div>
-          ${renderDefsHTML(w)}
-          ${w.example?`<div class="vcard-ex">${w.example}${w.exZh?`<span class="vcard-exzh">${w.exZh}</span>`:''}</div>`:''}
-        </div>
-      </div>
-    `).join('')}
-  `;
+  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:12px;color:var(--text3)">今日 ${words.length} 个新词</div>
+    <button class="btn btn-sm" onclick="addAllDailyWords()">全部加入词汇本</button>
+  </div>
+  ${words.map((w,i)=>`<div class="vcard"><div class="vcard-row" onclick="toggleDailyCard(${i})">
+    <div class="vcard-word">${w.word}</div><span class="chip ${VOCAB_CATS[w.cat]?.chip||'chip-acc'}">${VOCAB_CATS[w.cat]?.label||w.cat}</span>
+    <div class="vcard-star" onclick="event.stopPropagation();addOneDailyWord(${i})" title="加入词汇本">+</div>
+  </div><div class="vcard-body" id="dvc${i}">
+    <div class="vcard-ph">${w.phonetic||''} <button onclick="speak('${w.word}')" style="font-size:11px;background:none;border:1px solid var(--border);border-radius:10px;padding:1px 8px;cursor:pointer;color:var(--text2);margin-left:6px">🔊</button></div>
+    ${renderDefsHTML(w)}
+    ${w.example?`<div class="vcard-ex">${w.example}${w.exZh?`<span class="vcard-exzh">${w.exZh}</span>`:''}</div>`:''}
+  </div></div>`).join('')}`;
 }
 function toggleDailyCard(i){document.getElementById('dvc'+i)?.classList.toggle('on');}
 function addAllDailyWords(){
@@ -632,29 +807,26 @@ function addOneDailyWord(i){
   S.vocab.unshift({...w,starred:false,added:Date.now(),reviewCount:0,lastReview:null});markActive();save();renderHeader();
 }
 
-// Manual add
 async function addWordManual(){
   const input=document.getElementById('addWordInput');const word=input.value.trim();const msg=document.getElementById('addWordMsg');
   if(!word)return;
   if(S.vocab.find(v=>v.word.toLowerCase()===word.toLowerCase())){msg.innerHTML='<div style="color:var(--amber);font-size:12px;padding:6px 0">已在词汇本中</div>';return;}
   msg.innerHTML='<div style="font-size:12px;color:var(--text3);padding:6px 0"><span class="spinner spinner-dark"></span> AI 查询中...</div>';
   try{
-    const w=await dsJSON(
-      KAILION_CONTEXT+'\nYou are a vocabulary assistant. Return only JSON.',
-      `Word: "${word}". Return JSON with 2-4 real definitions:
-{"word":"${word}","phonetic":"/…/","defs":[{"pos":"n.","def":"释义"},{"pos":"v.","def":"释义"}],"def":"最主要释义","cat":"vehicle|trade|biz|contract|travel","example":"Example in special vehicle export context.","exZh":"中文翻译"}`,500);
+    const w=await dsJSON(KAILION_CONTEXT+'\nYou are a vocabulary assistant. Return only JSON.',
+      `Word: "${word}". Return JSON: {"word":"${word}","phonetic":"/…/","defs":[{"pos":"n.","def":"释义"}],"def":"最主要释义","cat":"vehicle|trade|biz|contract|travel","example":"Example.","exZh":"翻译"}`,500);
     S.vocab.unshift({...w,starred:false,added:Date.now(),reviewCount:0,lastReview:null});
     markActive();save();input.value='';msg.innerHTML='<div style="color:var(--green);font-size:12px;padding:6px 0">✓ 已添加</div>';
     setTimeout(()=>{msg.innerHTML='';},2000);renderAll();
   }catch(e){msg.innerHTML=`<div style="color:var(--red);font-size:12px;padding:6px 0">失败: ${e.message}</div>`;}
 }
-document.getElementById('addWordInput').addEventListener('keydown',e=>{if(e.key==='Enter')addWordManual();});
+document.getElementById('addWordInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')addWordManual();});
 
 // ══════════════════════════════════════════
 // FLASHCARDS
 // ══════════════════════════════════════════
 let fcRatings={};
-const FC_KEY=()=>`kailion_fc_${today()}`;
+const FC_KEY=()=>`kailion_fc_${todayDate()}`;
 function loadFcRatings(){try{const d=localStorage.getItem(FC_KEY());return d?JSON.parse(d):{};}catch(e){return {};}}
 function saveFcRatings(){try{localStorage.setItem(FC_KEY(),JSON.stringify(fcRatings));}catch(e){}}
 
@@ -690,18 +862,19 @@ function renderFlash(){
   const easy=Object.values(fcRatings).filter(r=>r==='easy').length;const tot=hard+ok+easy;
 
   if(flashIdx>=flashQueue.length){
+    updateDayHistory();renderDash();
     el.innerHTML=`<div class="fc-wrap"><div style="width:100%;max-width:360px;text-align:center;padding:30px 0">
       <div style="font-size:36px;margin-bottom:12px">${flashQueue.length>0?'🎉':'✅'}</div>
       <div style="font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:6px">${flashQueue.length>0?'本轮完成！':'今日已全部复习！'}</div>
       <div style="font-size:13px;color:var(--text3);margin-bottom:6px">今日累计评分 ${tot} 个单词</div>
       <div class="fc-stats-bar">
-        <div class="fc-stat hard" onclick="showRatedWords('hard')" style="cursor:${hard?'pointer':'default'}"><span class="n">${hard}</span>不会${hard?'<div style="font-size:9px;opacity:.6">点击查看</div>':''}</div>
-        <div class="fc-stat ok" onclick="showRatedWords('ok')" style="cursor:${ok?'pointer':'default'}"><span class="n">${ok}</span>模糊${ok?'<div style="font-size:9px;opacity:.6">点击查看</div>':''}</div>
-        <div class="fc-stat easy" onclick="showRatedWords('easy')" style="cursor:${easy?'pointer':'default'}"><span class="n">${easy}</span>记住了${easy?'<div style="font-size:9px;opacity:.6">点击查看</div>':''}</div>
+        <div class="fc-stat hard" onclick="showRatedWords('hard')" style="cursor:${hard?'pointer':'default'}"><span class="n">${hard}</span>不会</div>
+        <div class="fc-stat ok" onclick="showRatedWords('ok')" style="cursor:${ok?'pointer':'default'}"><span class="n">${ok}</span>模糊</div>
+        <div class="fc-stat easy" onclick="showRatedWords('easy')" style="cursor:${easy?'pointer':'default'}"><span class="n">${easy}</span>记住了</div>
       </div>
       ${hard>0?`<button class="btn" style="width:100%;margin-top:14px" onclick="retryHard()">再练一遍「不会」的 (${hard}词)</button>`:''}
       <button class="btn" style="width:100%;margin-top:10px;background:var(--bg3);color:var(--text2)" onclick="initFlash(true)">清除记录重新开始</button>
-    </div></div>`;renderHeader();return;
+    </div></div>`;return;
   }
   const v=flashQueue[flashIdx];const pct=Math.round(flashIdx/flashQueue.length*100);
   el.innerHTML=`<div class="fc-wrap">
@@ -719,9 +892,7 @@ function renderFlash(){
         <div class="fc-ph-row">${v.phonetic?`<span class="fc-ph">${v.phonetic}</span>`:''}<button class="fc-speak" onclick="event.stopPropagation();speak('${v.word}')">🔊 朗读</button></div>
         ${!flashRevealed?`<div class="fc-hint">点击卡片查看释义</div>`:''}
       </div>
-      ${flashRevealed?`<div class="fc-back">
-        <div class="fc-pos">${VOCAB_CATS[v.cat]?.label||v.cat}</div>
-        ${fcDefsHTML(v)}
+      ${flashRevealed?`<div class="fc-back"><div class="fc-pos">${VOCAB_CATS[v.cat]?.label||v.cat}</div>${fcDefsHTML(v)}
         ${v.example?`<div class="fc-ex-wrap"><div class="fc-ex-en">${v.example}</div>${v.exZh?`<div class="fc-ex-zh">${v.exZh}</div>`:''}</div>`:''}</div>`:''}
     </div>
     ${flashRevealed?`<div class="fc-actions">
@@ -759,24 +930,14 @@ const DLG_SCENES=[
   {id:'shipping',title:'物流发货跟进',desc:'Coordinate shipping schedule, documentation, customs clearance',icon:'🚢'},
 ];
 
-async function renderDlgList(){
-  const el=document.getElementById('dlgList');
-  el.innerHTML=`
+function renderDlgList(){
+  document.getElementById('dlgList').innerHTML=`
     <div class="sec-title">选择情景 · 生成对话</div>
-    <div style="font-size:12px;color:var(--text3);margin-bottom:14px;line-height:1.6">每个场景会生成一段中英对照的商务对话，包含关键句型和生词解析。模拟真实洽谈环境，帮你提前「排练」。</div>
-    ${DLG_SCENES.map(s=>`
-      <div class="dlg-card fade-up" onclick="generateDialogue('${s.id}')">
-        <div style="display:flex;align-items:center;gap:10px">
-          <div style="font-size:24px">${s.icon}</div>
-          <div style="flex:1">
-            <div class="dlg-title">${s.title}</div>
-            <div class="dlg-hint">${s.desc}</div>
-          </div>
-          <span style="font-size:16px;color:var(--text3)">→</span>
-        </div>
-      </div>
-    `).join('')}
-  `;
+    <div style="font-size:12px;color:var(--text3);margin-bottom:14px;line-height:1.6">每个场景会生成一段中英对照的商务对话，包含关键句型和生词解析。</div>
+    ${DLG_SCENES.map(s=>`<div class="dlg-card fade-up" onclick="generateDialogue('${s.id}')">
+      <div style="display:flex;align-items:center;gap:10px"><div style="font-size:24px">${s.icon}</div>
+      <div style="flex:1"><div class="dlg-title">${s.title}</div><div class="dlg-hint">${s.desc}</div></div>
+      <span style="font-size:16px;color:var(--text3)">→</span></div></div>`).join('')}`;
 }
 
 async function generateDialogue(sceneId){
@@ -788,78 +949,43 @@ async function generateDialogue(sceneId){
     const dlg=await dsJSON(
       KAILION_CONTEXT+`\nYou generate realistic bilingual business dialogue scenarios for practice.`,
       `Generate a business dialogue for the scene: "${scene.title}" (${scene.desc}).
-The dialogue should be between a Kailion overseas sales representative and a foreign client/partner (from Africa).
-Level: B1-B2 English. Length: 8-12 exchanges total (4-6 turns each side).
-Include specific Kailion products (e.g. Compactor Garbage Truck, Green Spraying Truck, Crane Truck etc.) and real trade terms.
+Between Kailion overseas sales rep and foreign client from Africa. Level: B1-B2. 8-12 exchanges.
+Include specific Kailion products and real trade terms.
 Return ONLY JSON:
-{
-  "title":"${scene.title}",
-  "scene":"Brief scene description in Chinese",
-  "icon":"${scene.icon}",
-  "exchanges":[
-    {"role":"client","en":"English text","zh":"中文翻译"},
-    {"role":"you","en":"English text","zh":"中文翻译"}
-  ],
-  "keyPhrases":[
-    {"en":"key phrase or sentence","zh":"中文释义","note":"使用场景说明"}
-  ],
-  "newWords":[
-    {"word":"...","phonetic":"/…/","def":"中文释义","cat":"vehicle|trade|biz|contract|travel"}
-  ]
-}`,2000);
-    S.dialogueCount=(S.dialogueCount||0)+1;markActive();save();renderHeader();
+{"title":"${scene.title}","scene":"Brief scene description in Chinese","icon":"${scene.icon}",
+"exchanges":[{"role":"client","en":"...","zh":"..."},{"role":"you","en":"...","zh":"..."}],
+"keyPhrases":[{"en":"key phrase","zh":"中文释义","note":"场景说明"}],
+"newWords":[{"word":"...","phonetic":"/…/","def":"中文释义","cat":"vehicle|trade|biz|contract|travel"}]}`,2000);
+    markDialogueDone();renderHeader();
     renderDialogueDetail(dlg);
   }catch(e){detail.innerHTML=`<div class="empty">生成失败: ${e.message}<br><button class="btn btn-sm" style="margin-top:10px" onclick="backToDlgList()">返回</button></div>`;}
 }
 
 function renderDialogueDetail(dlg){
   const detail=document.getElementById('dlgDetail');
-  let showZh=false;
   detail.innerHTML=`
     <button class="reader-back" onclick="backToDlgList()">← 返回场景列表</button>
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
       <span style="font-size:28px">${dlg.icon||'🗣️'}</span>
-      <div>
-        <div class="reader-title" style="margin-bottom:0">${dlg.title}</div>
-        <div style="font-size:12px;color:var(--text3)">${dlg.scene||''}</div>
-      </div>
+      <div><div class="reader-title" style="margin-bottom:0">${dlg.title}</div><div style="font-size:12px;color:var(--text3)">${dlg.scene||''}</div></div>
     </div>
     <button class="dlg-toggle" id="zhToggle" onclick="toggleDlgZh()">显示中文翻译</button>
-    <div class="dlg-flow" id="dlgFlow">
-      ${(dlg.exchanges||[]).map(ex=>`
-        <div class="dlg-bubble ${ex.role==='client'?'client':'you'}">
-          <div class="dlg-role">${ex.role==='client'?'👤 Client':'🧑‍💼 You (Kailion)'}</div>
-          <div class="dlg-en">${ex.en}</div>
-          <div class="dlg-zh">${ex.zh}</div>
-        </div>
-      `).join('')}
-    </div>
-    ${(dlg.keyPhrases&&dlg.keyPhrases.length)?`
-      <div class="dlg-keys">
-        <div class="dlg-key-title">💡 关键句型 Key Phrases</div>
-        ${dlg.keyPhrases.map(kp=>`
-          <div class="dlg-key-item">
-            <div class="dlg-key-en">${kp.en}</div>
-            <div class="dlg-key-zh">${kp.zh}${kp.note?`<div style="font-size:10px;color:var(--text3);margin-top:2px">${kp.note}</div>`:''}</div>
-          </div>
-        `).join('')}
-      </div>`:''}
-    ${(dlg.newWords&&dlg.newWords.length)?`
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <div class="dlg-key-title" style="margin-bottom:0">📝 本场景生词</div>
-          <button class="btn btn-sm" onclick="addDlgWords()">全部加入词汇本</button>
-        </div>
-        ${dlg.newWords.map(w=>`
-          <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);align-items:center">
-            <span style="font-family:var(--serif);font-size:14px;font-weight:500;flex:1">${w.word}</span>
-            <span class="chip ${VOCAB_CATS[w.cat]?.chip||'chip-acc'}">${VOCAB_CATS[w.cat]?.label||w.cat}</span>
-            <span style="font-size:12px;color:var(--text3)">${w.def}</span>
-          </div>
-        `).join('')}
-      </div>`:''}
-  `;
-  // Store current dialogue words for batch add
+    <div class="dlg-flow">${(dlg.exchanges||[]).map(ex=>`
+      <div class="dlg-bubble ${ex.role==='client'?'client':'you'}">
+        <div class="dlg-role">${ex.role==='client'?'👤 Client':'🧑‍💼 You (Kailion)'}</div>
+        <div class="dlg-en">${ex.en}</div><div class="dlg-zh">${ex.zh}</div>
+      </div>`).join('')}</div>
+    ${(dlg.keyPhrases?.length)?`<div class="dlg-keys"><div class="dlg-key-title">💡 关键句型</div>
+      ${dlg.keyPhrases.map(kp=>`<div class="dlg-key-item"><div class="dlg-key-en">${kp.en}</div>
+        <div class="dlg-key-zh">${kp.zh}${kp.note?`<div style="font-size:10px;color:var(--text3);margin-top:2px">${kp.note}</div>`:''}</div></div>`).join('')}</div>`:''}
+    ${(dlg.newWords?.length)?`<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="dlg-key-title" style="margin-bottom:0">📝 本场景生词</div>
+        <button class="btn btn-sm" onclick="addDlgWords()">全部加入词汇本</button></div>
+      ${dlg.newWords.map(w=>`<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);align-items:center">
+        <span style="font-family:var(--serif);font-size:14px;font-weight:500;flex:1">${w.word}</span>
+        <span class="chip ${VOCAB_CATS[w.cat]?.chip||'chip-acc'}">${VOCAB_CATS[w.cat]?.label||w.cat}</span>
+        <span style="font-size:12px;color:var(--text3)">${w.def}</span></div>`).join('')}</div>`:''}`;
   window._currentDlgWords=dlg.newWords||[];
 }
 
@@ -869,21 +995,18 @@ function toggleDlgZh(){
   zhs.forEach(z=>z.classList.toggle('show',!showing));
   btn.textContent=showing?'显示中文翻译':'隐藏中文翻译';
 }
-
 function addDlgWords(){
   if(!window._currentDlgWords?.length)return;let added=0;
-  window._currentDlgWords.forEach(w=>{
-    if(!S.vocab.find(v=>v.word.toLowerCase()===w.word.toLowerCase())){
-      S.vocab.unshift({...w,defs:[{pos:'',def:w.def}],example:'',exZh:'',starred:false,added:Date.now(),reviewCount:0,lastReview:null});added++;}
-  });markActive();save();renderHeader();alert(`已添加 ${added} 个生词到词汇本`);
+  window._currentDlgWords.forEach(w=>{if(!S.vocab.find(v=>v.word.toLowerCase()===w.word.toLowerCase())){
+    S.vocab.unshift({...w,defs:[{pos:'',def:w.def}],example:'',exZh:'',starred:false,added:Date.now(),reviewCount:0,lastReview:null});added++;}});
+  markActive();save();renderHeader();alert(`已添加 ${added} 个生词到词汇本`);
 }
-
 function backToDlgList(){document.getElementById('dlgList').style.display='block';document.getElementById('dlgDetail').style.display='none';}
 
 // ══════════════════════════════════════════
-// READING — Business Documents
+// READING — with submit-to-grade
 // ══════════════════════════════════════════
-const READ_TYPES=['产品规格书','客户询盘邮件','合同条款','报价单','售后工单','海关报关文件','招标文件','会议纪要'];
+const READ_TYPES=['产品规格书','客户询盘邮件','合同条款','报价单','售后工单','海关报关文件'];
 
 async function renderReadList(){
   const el=document.getElementById('readList');
@@ -894,22 +1017,15 @@ async function renderReadList(){
     const article=await dsJSON(
       KAILION_CONTEXT+`\nYou create realistic business English reading materials for practice.`,
       `Generate a realistic business English document for reading practice.
-Document type: ${docType}
-Level: B1-B2. Length: 4-5 paragraphs (250-350 words).
-The content should be realistic — as if it were an actual ${docType} related to Kailion's special vehicle export business.
-For example: a real-looking product spec for a Compactor Garbage Truck, or a client email inquiring about sanitation vehicles for Kenya, or a clause from a distribution agreement.
+Document type: ${docType}. Level: B1-B2. 4-5 paragraphs (250-350 words).
+Realistic content related to Kailion's special vehicle export business.
 Include 5 comprehension questions with 4 options each.
 Return ONLY JSON:
-{
-  "title":"Document title",
-  "category":"${docType}",
-  "level":"B1-B2",
-  "readTime":"5 min",
-  "paragraphs":["paragraph 1...","paragraph 2..."],
-  "keywords":[{"word":"...","phonetic":"/…/","def":"中文释义"}],
-  "questions":[{"q":"Question?","opts":["A...","B...","C...","D..."],"answer":0}]
-}`,1500);
-    S.dailyReading={date:today(),article};save();
+{"title":"Document title","category":"${docType}","level":"B1-B2","readTime":"5 min",
+"paragraphs":["..."],
+"keywords":[{"word":"...","phonetic":"/…/","def":"中文释义"}],
+"questions":[{"q":"Question?","opts":["A...","B...","C...","D..."],"answer":0}]}`,1500);
+    S.dailyReading={date:todayDate(),article};save();
     el.innerHTML=renderArticleCard(article);
   }catch(e){el.innerHTML=`<div class="empty">生成失败: ${e.message}<br><button class="btn btn-sm" style="margin-top:10px" onclick="renderReadList()">重试</button></div>`;}
 }
@@ -923,13 +1039,20 @@ function renderArticleCard(a){
   </div>`;
 }
 
-let qAnswers={};
+let qSelections={},qSubmitted=false;
 function openArticle(){
   const a=S.dailyReading?.article;if(!a)return;
-  try{const saved=localStorage.getItem('kailion_qanswers');const parsed=saved?JSON.parse(saved):{};qAnswers=(parsed.date===today())?parsed.answers:{};}catch(e){qAnswers={};}
+  // Restore state
+  try{
+    const saved=localStorage.getItem('kailion_qanswers');const parsed=saved?JSON.parse(saved):{};
+    if(parsed.date===todayDate()){qSelections=parsed.selections||{};qSubmitted=!!parsed.submitted;}
+    else{qSelections={};qSubmitted=false;}
+  }catch(e){qSelections={};qSubmitted=false;}
+
   document.getElementById('readList').style.display='none';const el=document.getElementById('readArticle');el.style.display='block';
   const kwMap={};(a.keywords||[]).forEach(k=>{kwMap[k.word.toLowerCase()]={...k};});
   function hlPara(text){let out=text;Object.entries(kwMap).forEach(([w,info])=>{const re=new RegExp(`\\b(${w})\\b`,'gi');out=out.replace(re,`<span class="hl" onclick="showPopup('${info.word}','${info.phonetic||''}','${(info.def||'').replace(/'/g,"\\'")}')">$1</span>`);});return out;}
+
   el.innerHTML=`
     <button class="reader-back" onclick="closeArticle()">← 返回</button>
     <div class="art-cat">${a.category||'Business'}</div>
@@ -940,24 +1063,65 @@ function openArticle(){
       <div class="reader-q-title">理解问题</div>
       ${(a.questions||[]).map((q,qi)=>`
         <div class="q-item" id="qi${qi}"><div class="q-text">${qi+1}. ${q.q}</div>
-          <div class="q-opts">${q.opts.map((o,oi)=>`<button class="q-opt" id="qo${qi}-${oi}" onclick="answerQ(${qi},${oi},${q.answer})">${o}</button>`).join('')}</div>
+          <div class="q-opts">${q.opts.map((o,oi)=>`<button class="q-opt" id="qo${qi}-${oi}" onclick="selectQ(${qi},${oi})">${o}</button>`).join('')}</div>
         </div>`).join('')}
+      <div id="qSubmitArea">
+        ${qSubmitted?'':`<button class="btn" style="width:100%;margin-top:8px" id="qSubmitBtn" onclick="submitReading()">提交答案</button>`}
+      </div>
+      <div id="qResultArea"></div>
     </div>`;
-  Object.entries(qAnswers).forEach(([qi,data])=>{
-    const{chosen,correct}=data;
-    document.getElementById(`qo${qi}-${chosen}`)?.classList.add(chosen===correct?'correct':'wrong');
-    if(chosen!==correct)document.getElementById(`qo${qi}-${correct}`)?.classList.add('correct');
-    document.querySelectorAll(`#qi${qi} .q-opt`).forEach(b=>b.style.pointerEvents='none');
-  });
+
+  // Restore selections / submitted state
+  if(qSubmitted){
+    showReadingResults(a.questions);
+  }else{
+    Object.entries(qSelections).forEach(([qi,oi])=>{
+      document.getElementById(`qo${qi}-${oi}`)?.classList.add('selected');
+    });
+  }
 }
 
-function answerQ(qi,oi,correct){
-  if(qAnswers[qi]!==undefined)return;qAnswers[qi]={chosen:oi,correct};
-  const el=document.getElementById(`qo${qi}-${oi}`);
-  if(oi===correct){el.classList.add('correct');}else{el.classList.add('wrong');document.getElementById(`qo${qi}-${correct}`)?.classList.add('correct');}
-  document.querySelectorAll(`#qi${qi} .q-opt`).forEach(b=>b.style.pointerEvents='none');
-  try{localStorage.setItem('kailion_qanswers',JSON.stringify({date:today(),answers:qAnswers}));}catch(e){}
-  markActive();
+function selectQ(qi,oi){
+  if(qSubmitted)return;
+  // Deselect previous
+  const prev=qSelections[qi];
+  if(prev!==undefined)document.getElementById(`qo${qi}-${prev}`)?.classList.remove('selected');
+  // Select new
+  qSelections[qi]=oi;
+  document.getElementById(`qo${qi}-${oi}`)?.classList.add('selected');
+  // Save selections (not submitted yet)
+  try{localStorage.setItem('kailion_qanswers',JSON.stringify({date:todayDate(),selections:qSelections,submitted:false}));}catch(e){}
+}
+
+function submitReading(){
+  const a=S.dailyReading?.article;if(!a)return;
+  const total=a.questions.length;
+  if(Object.keys(qSelections).length<total){alert('请回答所有题目再提交');return;}
+  qSubmitted=true;
+  try{localStorage.setItem('kailion_qanswers',JSON.stringify({date:todayDate(),selections:qSelections,submitted:true}));}catch(e){}
+  markActive();save();updateDayHistory();renderDash();
+  showReadingResults(a.questions);
+}
+
+function showReadingResults(questions){
+  let score=0;
+  questions.forEach((q,qi)=>{
+    const chosen=qSelections[qi];const correct=q.answer;
+    // Clear selected class
+    document.getElementById(`qo${qi}-${chosen}`)?.classList.remove('selected');
+    if(chosen===correct){document.getElementById(`qo${qi}-${chosen}`)?.classList.add('correct');score++;}
+    else{document.getElementById(`qo${qi}-${chosen}`)?.classList.add('wrong');document.getElementById(`qo${qi}-${correct}`)?.classList.add('correct');}
+    // Disable all options
+    document.querySelectorAll(`#qi${qi} .q-opt`).forEach(b=>b.style.pointerEvents='none');
+  });
+  // Hide submit button, show result
+  const submitArea=document.getElementById('qSubmitArea');if(submitArea)submitArea.innerHTML='';
+  const resultArea=document.getElementById('qResultArea');
+  if(resultArea)resultArea.innerHTML=`
+    <div class="card" style="text-align:center;margin-top:14px">
+      <div style="font-family:var(--mono);font-size:28px;font-weight:500;color:var(--accent)">${score}/${questions.length}</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">${score>=4?'🎉 优秀！':'💪 加油，多看几遍文档'}</div>
+    </div>`;
 }
 
 function closeArticle(){document.getElementById('readList').style.display='block';document.getElementById('readArticle').style.display='none';}
@@ -976,22 +1140,90 @@ function closePopup(){document.getElementById('overlay').classList.remove('on');
 function addFromPopup(){}
 
 // ══════════════════════════════════════════
-// LOG
+// PROGRESS VIEW
 // ══════════════════════════════════════════
-function addLog(){
-  const text=document.getElementById('logText').value.trim();const type=document.getElementById('logType').value;
-  const mins=document.getElementById('logMins').value;if(!text&&!type)return;
-  S.logs.unshift({date:new Date().toLocaleDateString('zh-CN'),type,mins:parseInt(mins)||0,text,ts:Date.now()});
-  markActive();S.dayCount=(S.dayCount||0);save();renderAll();
-  document.getElementById('logText').value='';document.getElementById('logMins').value='';
+function renderProgress(){
+  const dayNum=getDayNum();const phase=getPhase(dayNum);const el=document.getElementById('progressContent');
+
+  // Stats
+  const totalMins=getTotalMins();
+  const daysActive=Object.keys(S.dayHistory).length||(S.lastActive?1:0);
+  const totalCompleted=Object.values(S.dayHistory).reduce((a,d)=>a+d.completed,0);
+  const totalTasks=Object.values(S.dayHistory).reduce((a,d)=>a+d.total,0);
+
+  // Heatmap
+  let heatmapHTML='';
+  for(let d=1;d<=TOTAL_DAYS;d++){
+    const dateStr=getDateForDay(d);
+    const hist=S.dayHistory[dateStr];
+    let cls='prog-day';
+    if(d===dayNum)cls+=' today';
+    if(d>dayNum)cls+=' future';
+    else if(hist){
+      const pct=hist.total?hist.completed/hist.total:0;
+      if(pct>=1)cls+=' full';
+      else if(pct>0)cls+=' partial';
+      else cls+=' active';
+    }
+    heatmapHTML+=`<div class="${cls}" title="Day ${d}">${d}</div>`;
+  }
+
+  // Phase progress
+  let phasesHTML=PHASES.map(p=>{
+    const start=p.days[0],end=p.days[1];
+    const totalDays=end-start+1;
+    let completedDays=0;
+    for(let d=start;d<=end;d++){
+      const dateStr=getDateForDay(d);
+      const hist=S.dayHistory[dateStr];
+      if(hist&&hist.total&&hist.completed/hist.total>=0.5)completedDays++;
+    }
+    const pct=Math.round(completedDays/totalDays*100);
+    const isCurrent=dayNum>=start&&dayNum<=end;
+    return `<div class="prog-phase" style="${isCurrent?'border-color:'+p.color+';border-width:2px':''}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="prog-phase-title">${p.name}: ${p.title}</div>
+        ${isCurrent?`<span class="chip" style="background:${p.color}20;color:${p.color}">进行中</span>`:''}
+      </div>
+      <div class="prog-phase-desc">Day ${start}-${end} · 已完成 ${completedDays}/${totalDays} 天</div>
+      <div class="prog-phase-bar"><div class="prog-phase-fill" style="width:${pct}%;background:${p.color}"></div></div>
+      <div class="prog-phase-label">${pct}%</div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML=`
+    <div class="sec-title">50天总进度</div>
+    <div class="prog-stat-grid">
+      <div class="prog-stat"><div class="prog-stat-val">${dayNum}</div><div class="prog-stat-label">当前天数</div></div>
+      <div class="prog-stat"><div class="prog-stat-val">${S.vocab.length}</div><div class="prog-stat-label">总词汇</div></div>
+      <div class="prog-stat"><div class="prog-stat-val">${totalMins}</div><div class="prog-stat-label">总分钟</div></div>
+      <div class="prog-stat"><div class="prog-stat-val">${S.streak}</div><div class="prog-stat-label">连续天</div></div>
+      <div class="prog-stat"><div class="prog-stat-val">${S.dialogueCount}</div><div class="prog-stat-label">对话数</div></div>
+      <div class="prog-stat"><div class="prog-stat-val">${daysActive}</div><div class="prog-stat-label">活跃天</div></div>
+    </div>
+
+    <div class="sec-title">每日完成情况</div>
+    <div style="margin-bottom:6px;display:flex;gap:8px;font-size:10px;color:var(--text3)">
+      <span>🟩 全部完成</span><span>🟨 部分完成</span><span>⬜ 未开始</span><span style="font-weight:600;color:var(--accent)">⊡ 今天</span>
+    </div>
+    <div class="prog-heatmap">${heatmapHTML}</div>
+
+    <div class="sec-title">阶段进度</div>
+    ${phasesHTML}
+
+    ${S.testHistory.length?`
+      <div class="sec-title" style="margin-top:18px">测验历史</div>
+      ${S.testHistory.map(t=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;color:var(--text2)">${t.date}</span>
+        <span style="font-family:var(--mono);font-size:16px;font-weight:600;color:var(--accent)">${t.score}/${t.total}</span>
+      </div>`).join('')}`:''}
+  `;
 }
 
-function renderLogList(){
-  const el=document.getElementById('logList');
-  if(!S.logs.length){el.innerHTML='<div class="empty">还没有学习记录<br>完成任务后来这里记录 📝</div>';return;}
-  el.innerHTML=S.logs.slice(0,50).map(l=>`
-    <div class="log-entry"><div class="log-meta"><span>${l.date}</span>${l.type?`<span style="color:var(--accent)">${l.type}</span>`:''}${l.mins?`<span style="color:var(--amber)">${l.mins}min</span>`:''}</div>
-    <div class="log-body">${l.text}</div></div>`).join('');
+function getDateForDay(dayNum){
+  if(!S.startDate)return '';
+  const d=new Date(S.startDate);d.setDate(d.getDate()+dayNum-1);
+  return d.toISOString().slice(0,10);
 }
 
 // ══════════════════════════════════════════
@@ -1003,12 +1235,11 @@ async function startBiweeklyTest(){
   const knownWords=S.vocab.slice(0,40).map(v=>v.word).join(', ');
   try{
     const test=await dsJSON(
-      KAILION_CONTEXT+'\nYou create English vocabulary tests. Generate precise, fair multiple choice questions.',
-      `Generate a 15-question vocabulary and comprehension test for a B1-B2 Chinese learner working in special vehicle export.
-Draw from these words they have studied: ${knownWords||'common special vehicle and trade vocabulary'}.
-Mix question types: definition matching, fill-in-blank, context usage. Include questions about trade terms and vehicle terminology.
-Return ONLY JSON:
-{"questions":[{"q":"Question text","opts":["A...","B...","C...","D..."],"answer":0,"explain":"简短中文解释"}]}`,1200);
+      KAILION_CONTEXT+'\nYou create English vocabulary tests.',
+      `Generate a 15-question vocabulary and comprehension test for a B1-B2 Chinese learner in special vehicle export.
+Words studied: ${knownWords||'common special vehicle and trade vocabulary'}.
+Mix: definition matching, fill-in-blank, context usage.
+Return ONLY JSON: {"questions":[{"q":"Question","opts":["A","B","C","D"],"answer":0,"explain":"中文解释"}]}`,1200);
     renderTest(test.questions);
   }catch(e){el.innerHTML=`<div class="empty">生成失败: ${e.message}<br><button class="btn btn-sm" style="margin-top:10px" onclick="startBiweeklyTest()">重试</button></div>`;}
 }
@@ -1022,20 +1253,25 @@ function renderTest(questions){
       <div class="test-qtext">${q.q}</div><div class="test-opts">${q.opts.map((o,oi)=>`<button class="test-opt" id="to${qi}-${oi}" onclick="answerTest(${qi},${oi})">${o}</button>`).join('')}</div></div>`).join('')}
     <button class="btn" style="width:100%;margin-top:4px" onclick="submitTest()">提交答案</button>`;
 }
-function answerTest(qi,oi){if(testAnswers[qi]!==undefined)return;testAnswers[qi]=oi;document.getElementById(`to${qi}-${oi}`).classList.add('selected');}
+function answerTest(qi,oi){
+  const prev=testAnswers[qi];
+  if(prev!==undefined)document.getElementById(`to${qi}-${prev}`)?.classList.remove('selected');
+  testAnswers[qi]=oi;document.getElementById(`to${qi}-${oi}`).classList.add('selected');
+}
 function submitTest(){
   if(Object.keys(testAnswers).length<testQuestions.length){alert('请回答所有题目再提交');return;}
   let score=0;testQuestions.forEach((q,qi)=>{const ans=testAnswers[qi];const correct=q.answer;
     document.getElementById(`to${qi}-${ans}`).classList.remove('selected');
     if(ans===correct){document.getElementById(`to${qi}-${ans}`).classList.add('correct');score++;}
     else{document.getElementById(`to${qi}-${ans}`).classList.add('wrong');document.getElementById(`to${qi}-${correct}`).classList.add('correct');}
+    document.querySelectorAll(`#tq${qi} .test-opt`).forEach(b=>b.style.pointerEvents='none');
     if(q.explain){const tq=document.getElementById(`tq${qi}`);const d=document.createElement('div');d.style.cssText='margin-top:8px;font-size:11px;color:var(--text3);padding:6px 10px;background:var(--bg3);border-radius:6px';d.textContent=q.explain;tq.appendChild(d);}
   });
-  S.testHistory.push({date:new Date().toLocaleDateString('zh-CN'),score,total:testQuestions.length});S.dayCount=(S.dayCount||0)+1;save();renderDash();
+  S.testHistory.push({date:new Date().toLocaleDateString('zh-CN'),score,total:testQuestions.length});save();
   const el=document.getElementById('testContent');const rd=document.createElement('div');
   rd.style.cssText='position:sticky;bottom:0;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;text-align:center;box-shadow:var(--shadow2)';
   rd.innerHTML=`<div style="font-family:var(--mono);font-size:28px;font-weight:500;color:var(--accent)">${score}/${testQuestions.length}</div>
-    <div style="font-size:13px;color:var(--text2);margin-top:4px">${score>=12?'🎉 优秀！继续保持':score>=9?'👍 良好，再接再厉':'💪 加油，多复习词汇'}</div>
+    <div style="font-size:13px;color:var(--text2);margin-top:4px">${score>=12?'🎉 优秀！':score>=9?'👍 良好':'💪 加油'}</div>
     <button class="btn" style="margin-top:12px;width:100%" onclick="gotoTab('dash')">返回首页</button>`;
   el.insertBefore(rd,el.firstChild);el.scrollTop=0;
 }
@@ -1044,12 +1280,17 @@ function submitTest(){
 // NAV
 // ══════════════════════════════════════════
 function gotoTab(tab){
-  const tabs=['dash','vocab','dialogue','read','log','test'];
+  const tabs=['dash','vocab','dialogue','read','progress','test'];
   document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('on',tabs[i]===tab));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+tab));
   if(tab==='dialogue')renderDlgList();
-  if(tab==='read'&&!isTodayData(S.dailyReading))renderReadList();
-  if(tab==='read'&&isTodayData(S.dailyReading)){document.getElementById('readList').innerHTML=renderArticleCard(S.dailyReading.article);}
+  if(tab==='read'){
+    document.getElementById('readArticle').style.display='none';
+    document.getElementById('readList').style.display='block';
+    if(!isTodayData(S.dailyReading))renderReadList();
+    else document.getElementById('readList').innerHTML=renderArticleCard(S.dailyReading.article);
+  }
+  if(tab==='progress')renderProgress();
 }
 
 // ══════════════════════════════════════════
@@ -1057,9 +1298,11 @@ function gotoTab(tab){
 // ══════════════════════════════════════════
 load();
 if(S.key){
-  document.getElementById('view-setup').classList.remove('on');updateStreak();renderAll();gotoTab('dash');
-  const daysIn=S.dayCount||1;
-  if((daysIn-1)%14===0&&daysIn>1){
+  document.getElementById('view-setup').classList.remove('on');
+  updateStreak();startTimeTracking();renderAll();gotoTab('dash');
+  // Biweekly test trigger
+  const dayNum=getDayNum();
+  if(dayNum>1&&dayNum%14===0){
     const testBtn=document.createElement('button');testBtn.className='nav-btn';testBtn.textContent='📝测验';
     testBtn.onclick=()=>startBiweeklyTest();document.querySelector('.nav').appendChild(testBtn);
   }
